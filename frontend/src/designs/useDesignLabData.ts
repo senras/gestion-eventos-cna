@@ -12,7 +12,7 @@ import type {
 import { isFieldVisible, isSectionVisible } from '../components/form-renderer/FormRenderer';
 import { useAuth } from '../context/AuthContext';
 
-export type DesignId = 'classic' | 'wizard' | 'editorial';
+export type DesignId = 'classic' | 'editorial' | 'fusion';
 export type DesignView = 'catalog' | 'enroll' | 'builder' | 'admin';
 
 const FALLBACK_EVENTS: EventItem[] = [

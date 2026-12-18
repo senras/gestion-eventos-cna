@@ -126,7 +126,7 @@ export function EventsPage() {
                 <div className="flex md:col-span-3 md:justify-end">
                   <Link
                     to={`/events/${ev.id}/enroll`}
-                    className="inline-flex items-center gap-2 border border-[#0284C7] bg-[#0284C7] px-5 py-3 text-xs font-semibold uppercase tracking-widest text-white transition hover:border-[#0369A1] hover:bg-[#0369A1]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#0284C7] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0369A1]"
                   >
                     Inscribirse <ArrowUpRight className="h-4 w-4" />
                   </Link>

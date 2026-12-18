@@ -96,7 +96,7 @@ gestion-eventos/
     │   │   ├── form-builder/     # Constructor estilo Google Forms (Drag & Drop de secciones/campos + condiciones minimalistas en menú ⋮)
     │   │   ├── form-renderer/    # Renderizador dinámico con visible_if a nivel sección y campo
     │   │   └── qr-scanner/       # Lector QR por cámara (html5-qrcode) + lista de asistencia filtrable
-    │   ├── designs/              # Barra selectora iniciando en App Base Etapa 1 + 2 diseños alternativos (Wizard, Institucional Nikkei)
+    │   ├── designs/              # Barra selectora iniciando en Clásico CNA + diseño alternativo Estilo Washi
     │   ├── pages/                # Login, Eventos (redirección directa al Editor al crear), Inscripción, Mis Inscripciones, Gestión (Editor → Respuestas → Check-in)
     │   └── main.tsx
     └── package.json

@@ -89,23 +89,23 @@ Todas las cuentas de demostración utilizan la contraseña **`demo1234`**:
 
 ---
 
-## 5. Selector de Diseños UI (App Base + 2 Propuestas Visuales)
+## 5. Selector de Diseños UI (Clásico CNA + Estilo Washi)
 
-Para recoger opiniones de otras personas de la asociación, el sitio inicia directamente en el **Diseño Base (`App Base Etapa 1`)** y mantiene una barra superior para alternar entre la app base y **2 propuestas visuales interactivas**:
+Para recoger opiniones de otras personas de la asociación, el sitio inicia directamente en el **Diseño Base (`Clásico CNA`)** y mantiene una barra superior para alternar con la propuesta visual alternativa:
 
-1. **Diseño 1 — Wizard Split:** Adopta la estética, colores CNA (blanco, celeste y azul marino), menú y funciones de la *App Base Etapa 1* (Agenda editorial, gestión con Editor → Respuestas → Check-in), manteniendo en el momento de inscribirse el asistente **paso a paso en pantalla dividida (Split-Screen)** con stepper vertical y vista previa de la credencial en vivo.
-2. **Diseño 2 — Portal Institucional Nikkei:** Estética editorial cálida japonesa con secciones numeradas (`01`, `02`, `03`), selectores táctiles por botones/sellos para delegación y deporte, y vista de credenciales tipo Gafete Oficial de Torneo.
+1. **Estilo Washi:** Estética editorial cálida japonesa con secciones numeradas (`01`, `02`, `03`), selectores táctiles por botones/sellos para delegación y deporte, y vista de credenciales tipo Gafete Oficial de Torneo.
+2. **Fusión CNA - Washi:** Misma estructura, tipografías y formato de botones del Estilo Washi (rectos, en mayúsculas y con tracking amplio), pero con la paleta del Clásico CNA (blanco, celeste institucional y azul marino).
 
 ### Reglas de acceso por rol (todas las versiones)
 * **Participante / Delegado:** solo ven la opción **Agenda** (eventos disponibles) y la inscripción, además de *Mis inscripciones*. No ven gestión de eventos, respuestas de otras personas, acreditación ni exportaciones (el backend responde 403).
 * **Administrador / Staff:** ven la opción **Eventos**. El administrador accede a Editor, Respuestas y Check-in; el staff solo al Check-in de sus eventos asignados.
 * En la app base, hacer clic en la tarjeta de un evento equivale a **Gestionar evento** (solo administrador).
 
-### App Base Etapa 1 (estética CNA)
-La app base de Etapa 1 adopta la identidad del Centro Nikkei Argentino: estética editorial (inspirada en el diseño Institucional Nikkei) con paleta **blanco, celeste institucional y azul marino** (más agradable, limpia y de alto contraste que el rojo) y el logo oficial del CNA en el encabezado (`frontend/public/logo-cna.png`). La versión visual anterior (índigo) fue descartada.
+### Clásico CNA (estética CNA)
+El diseño Clásico CNA adopta la identidad del Centro Nikkei Argentino: estética editorial (inspirada en el diseño Estilo Washi) con paleta **blanco, celeste institucional y azul marino** (más agradable, limpia y de alto contraste que el rojo) y el logo oficial del CNA en el encabezado (`frontend/public/logo-cna.png`). La versión visual anterior (índigo) fue descartada.
 
 ### Agenda de participantes
-Los participantes ven la **Agenda** con formato de *Calendario Institucional — Convocatorias Abiertas* (tomada del diseño Institucional Nikkei): lista editorial numerada (01, 02, ...) con fecha, título, descripción, lugar y botón **Inscribirse**. Los administradores ven en cambio **EVENTOS** (tarjetas de gestión).
+Los participantes ven la **Agenda** con formato de *Calendario Institucional — Convocatorias Abiertas* (tomada del diseño Estilo Washi): lista editorial numerada (01, 02, ...) con fecha, título, descripción, lugar y botón **Inscribirse**. Los administradores ven en cambio **EVENTOS** (tarjetas de gestión).
 
 ---
 

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { ChevronUp, Eye, Palette } from 'lucide-react';
-import { Design2SplitWizard } from './Design2SplitWizard';
 import { Design4EditorialNikkei } from './Design4EditorialNikkei';
+import { Design5FusionCnaWashi } from './Design5FusionCnaWashi';
 import { type DesignId, useDesignLabData } from './useDesignLabData';
 
 const DESIGN_TABS: { id: DesignId; label: string }[] = [
-  { id: 'classic', label: 'App Base Etapa 1' },
-  { id: 'wizard', label: '1. Wizard Split' },
-  { id: 'editorial', label: '2. Institucional Nikkei' },
+  { id: 'classic', label: 'Clásico CNA' },
+  { id: 'editorial', label: 'Estilo Washi' },
+  { id: 'fusion', label: 'Fusión CNA - Washi' },
 ];
 
 export function DesignSwitcherShell({ classicApp }: { classicApp: React.ReactNode }) {
@@ -96,8 +96,8 @@ export function DesignSwitcherShell({ classicApp }: { classicApp: React.ReactNod
 
       {/* Render Selected Design */}
       {design === 'classic' && classicApp}
-      {design === 'wizard' && <Design2SplitWizard lab={lab} />}
       {design === 'editorial' && <Design4EditorialNikkei lab={lab} />}
+      {design === 'fusion' && <Design5FusionCnaWashi lab={lab} />}
     </div>
   );
 }

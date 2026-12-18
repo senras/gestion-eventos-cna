@@ -24,6 +24,23 @@
   border-radius: 0.5rem;
 }
 
+/* Diseño "Fusión CNA - Washi": el editor de formularios (FormBuilder) usa la escala indigo,
+   se lleva a celeste/azul marino CNA. */
+.palette-fusion {
+  --color-indigo-50: #f0f9ff;
+  --color-indigo-100: #e0f2fe;
+  --color-indigo-200: #bae6fd;
+  --color-indigo-300: #7dd3fc;
+  --color-indigo-400: #38bdf8;
+  --color-indigo-500: #0ea5e9;
+  --color-indigo-600: #0284c7;
+  --color-indigo-700: #0369a1;
+  --color-indigo-800: #075985;
+  --color-indigo-900: #0f2942;
+}
+/* Clases que LoginPage genera en tiempo de ejecución para la variante "fusion" (ver FUSION_COLORS) */
+@source inline("text-[#475569] border-[#CBD5E1] bg-[#F7FBFE]/60 focus:border-[#0284C7] border-[#BAE6FD] bg-[#0284C7] hover:bg-[#F7FBFE] hover:bg-[#0369A1] border-[#0F2942] bg-[#0F2942] text-[#F7FBFE] text-[#38BDF8] text-[#CBD5E1] bg-[#163654] text-[#7DD3FC] border-[#1E3A5F] hover:border-[#0284C7] text-[#94A3B8]");
+
 /* Estilo moderno para cualquier <select> nativo restante en el sitio */
 .theme-cna select {
   appearance: none;

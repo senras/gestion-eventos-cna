@@ -1,12 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Download, LogOut, Plus, QrCode, Stamp } from 'lucide-react';
 import { isFieldVisible, isSectionVisible } from '../components/form-renderer/FormRenderer';
 import { FormBuilder } from '../components/form-builder/FormBuilder';
+import { LoginPage } from '../pages/LoginPage';
 import { CnaLogo } from './CnaLayout';
 import type { DesignLabController } from './useDesignLabData';
 
+type EditorialPage = 'agenda' | 'dossier' | 'my_registrations' | 'gafetes' | 'builder' | 'login';
+
 export function Design4EditorialNikkei({ lab }: { lab: DesignLabController }) {
-  const [page, setPage] = useState<'agenda' | 'dossier' | 'my_registrations' | 'gafetes' | 'builder'>('agenda');
+  const [page, setPage] = useState<EditorialPage>('agenda');
   const [qrInput, setQrInput] = useState('');
   const [submittedName, setSubmittedName] = useState<string | null>(null);
   const [showCreate, setShowCreate] = useState(false);
@@ -16,9 +19,18 @@ export function Design4EditorialNikkei({ lab }: { lab: DesignLabController }) {
   const [creating, setCreating] = useState(false);
 
   const { activeEvent, activeProfile, answers, setAnswer, registrations, isAdmin, isStaff } = lab;
+
+  useEffect(() => {
+    if (lab.user && page === 'login') {
+      setPage('agenda');
+    } else if (!lab.user && page === 'my_registrations') {
+      setPage('agenda');
+    }
+  }, [lab.user, page]);
+
   if (!activeEvent || !activeProfile) return null;
 
-  const allowedPages: { id: 'agenda' | 'dossier' | 'my_registrations' | 'gafetes' | 'builder'; label: string }[] = isAdmin
+  const allowedPages: { id: EditorialPage; label: string }[] = !lab.user || isAdmin
     ? [{ id: 'agenda', label: lab.eventsLabel }]
     : isStaff
       ? [
@@ -31,12 +43,14 @@ export function Design4EditorialNikkei({ lab }: { lab: DesignLabController }) {
           { id: 'my_registrations', label: 'MIS INSCRIPCIONES' },
         ];
 
-  const activePage =
-    allowedPages.some((p) => p.id === page) ||
-    (!isAdmin && page === 'dossier') ||
-    (isAdmin && (page === 'builder' || page === 'gafetes'))
-      ? page
-      : 'agenda';
+  const activePage: EditorialPage =
+    page === 'login' && !lab.user
+      ? 'login'
+      : allowedPages.some((p) => p.id === page) ||
+          (!isAdmin && page === 'dossier') ||
+          (isAdmin && (page === 'builder' || page === 'gafetes'))
+        ? page
+        : 'agenda';
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] font-['Inter',sans-serif] text-[#1C1917]">
@@ -63,7 +77,7 @@ export function Design4EditorialNikkei({ lab }: { lab: DesignLabController }) {
               </button>
             ))}
 
-            {lab.user && (
+            {lab.user ? (
               <div className="flex items-center gap-3 border-l border-[#E5DEC9] pl-5 normal-case tracking-normal">
                 <div className="text-right">
                   <div className="text-xs font-semibold text-[#1C1917]">
@@ -79,12 +93,21 @@ export function Design4EditorialNikkei({ lab }: { lab: DesignLabController }) {
                   <LogOut className="h-4 w-4" />
                 </button>
               </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPage('login')}
+                className="bg-[#B91C1C] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#991B1B]"
+              >
+                Ingresar
+              </button>
             )}
           </nav>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-10">
+        {activePage === 'login' && <LoginPage variant="editorial" onSuccess={() => setPage('agenda')} />}
         {/* AGENDA EDITORIAL */}
         {activePage === 'agenda' && (
           <div className="space-y-8">
@@ -565,7 +588,7 @@ export function Design4EditorialNikkei({ lab }: { lab: DesignLabController }) {
           </div>
         )}
 
-        {activePage === 'my_registrations' && !isAdmin && (
+        {activePage === 'my_registrations' && Boolean(lab.user) && !isAdmin && (
           <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DEC9] pb-4">
               <div>
