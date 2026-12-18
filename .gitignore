@@ -23,6 +23,7 @@ wheels/
 *.db-shm
 *.sqlite3
 backend/storage/
+data/
 
 # Node / Frontend
 node_modules/

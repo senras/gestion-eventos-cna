@@ -1,0 +1,10 @@
+.git/
+backend/
+data/
+docs/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+.env
+.env.*
+*.log

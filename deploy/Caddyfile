@@ -1,0 +1,20 @@
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# El backend permite archivos de hasta 10 MB
+	request_body {
+		max_size 12MB
+	}
+
+	# Redirigir API hacia el contenedor de FastAPI
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	# Servir SPA de React y soportar rutas de React Router
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
